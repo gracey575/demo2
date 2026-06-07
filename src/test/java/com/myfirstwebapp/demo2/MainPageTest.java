@@ -41,5 +41,13 @@ public void setUp() {
         switchTo().alert().getText().contains("Invalid email or password");
     }
 
-
+    @Test
+    public void login_with_registered_email() {
+        mainPage.login_button.click();
+        mainPage.login_header.shouldBe(visible);
+        mainPage.login_email.sendKeys("funmiabraham@gmail.com");
+        mainPage.login_password.sendKeys("sssssss");
+        mainPage.submit_login.click();
+        switchTo().alert().getText().contains("Login successful");
+    }
 }
